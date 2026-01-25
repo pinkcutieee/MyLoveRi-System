@@ -5,11 +5,11 @@ require 'db_connect.php'; // Connect to myloveri database
 // Get user input from login
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $input_user = $_POST['Username'];
-    $input_pass = $_POST['Password'];
+    $input_pass = isset($_POST['Password']) ? $_POST['Password'] : ''; 
     
-    // Check if textbox are filled
-    if(empty($input_user) || empty($input_pass)){
-        $msg = "<span class='text-red-500 font-bold'>Please enter username and password</span>";
+    // Check if username textbox is filled
+    if(empty($input_user)){
+        $msg = "<span class='text-red-500 font-bold'>Please enter your username</span>";
     } else {
         // Check credentials
         try {
@@ -17,14 +17,25 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             $stmt->execute([$input_user]);
             $user_data = $stmt->fetch();
 
-            // Verify using the hashed password from your database
-            if ($user_data && password_verify($input_pass, $user_data['password'])) {
-                $_SESSION['user_id'] = $user_data['id'];
-                $_SESSION['UserData']['Username'] = $input_user;
+            // Check if user exists
+            if ($user_data) {
+                // Check if admin
+                $is_admin = ($user_data['username'] === 'admin' && empty($user_data['password']) && empty($input_pass));
                 
-                // Redirect to the new catalog page
-                header("Location: catalog.php");
-                exit;
+                $is_valid_user = false;
+                if (!empty($user_data['password'])) {
+                    $is_valid_user = password_verify($input_pass, $user_data['password']);
+                }
+
+                if ($is_admin || $is_valid_user) {
+                    $_SESSION['user_id'] = $user_data['id'];
+                    $_SESSION['UserData']['Username'] = $user_data['username'];
+                    
+                    header("Location: catalog.php");
+                    exit;
+                } else {
+                    $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";
+                }
             } else {
                 $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";
             }
@@ -55,9 +66,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         <table class="w-full border-separate border-spacing-y-4">
             <tr>
                 <td class="text-center">
-                    <div class="logo-container">
-                        <img src="PinkLogo.png" alt="Logo" class="max-w-[240px] mx-auto mb-2">
-                    </div>
+                    <img src="PinkLogo.png" alt="Logo" class="max-w-[240px] mx-auto mb-2">
                 </td>
             </tr>
             <tr>
@@ -76,7 +85,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             </tr>
             <tr>
                 <td class="flex justify-center">
-                    <input name="Password" type="password" placeholder="Password" required
+                    <input name="Password" type="password" placeholder="Password"
                         class="w-[300px] px-6 py-3 rounded-full border-2 border-white bg-white shadow-[0_5px_15px_rgba(248,101,187,0.3)] text-center text-gray-700 placeholder-gray-400 focus:outline-none transition-all">
                 </td>
             </tr>

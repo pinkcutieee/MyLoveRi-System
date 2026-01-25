@@ -2,11 +2,19 @@
 session_start();
 require 'db_connect.php'; // Using your existing connection file
 
-// Restricted Access
 if(!isset($_SESSION['UserData']['Username'])){
     header("Location: login.php");
     exit;
 }
+
+// Restrict access
+if($_SESSION['UserData']['Username'] !== 'admin'){
+    header("Location: catalog.php");
+    exit;
+}
+
+$stmt = $pdo->query("SELECT id, username, email, created_at FROM users");
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Get all users
 $stmt = $pdo->query("SELECT id, username, email FROM users");

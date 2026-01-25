@@ -63,7 +63,7 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -72,7 +72,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Ari','ririariii15@gmail.com','$2y$10$.s8mrVt7zTfOIApXIN3ZD.tNBvrIbwwSFsosiyJyAtS62TFQWBZoK','2026-01-25 10:08:37',NULL,NULL,NULL,NULL,NULL,NULL),(3,'Ariana','afsaromo@student.ap.edu.ph','$2y$10$ZUZkX5cS1GHN3SsGFnDG0elINE65yYH1iTy.7Ol1V450jXy7HvBle','2026-01-25 10:50:54','12345678910','101','Copernico','San Isidro','Makati City','1234');
+INSERT INTO `users` VALUES (3,'Ariana','afsaromo@student.ap.edu.ph','$2y$10$ZUZkX5cS1GHN3SsGFnDG0elINE65yYH1iTy.7Ol1V450jXy7HvBle','2026-01-25 10:50:54','12345678910','101','Copernico','San Isidro','Makati City','1234'),(7,'admin','admin@system.local','','2026-01-25 15:32:32',NULL,NULL,NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -85,4 +85,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-01-25 22:31:34
+-- Dump completed on 2026-01-25 23:35:23
