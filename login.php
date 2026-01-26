@@ -31,7 +31,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
                     $_SESSION['user_id'] = $user_data['id'];
                     $_SESSION['UserData']['Username'] = $user_data['username'];
                     
-                    header("Location: catalog.php");
+                    header("Location: dashboard.php");
                     exit;
                 } else {
                     $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";

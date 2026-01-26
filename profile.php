@@ -62,7 +62,7 @@ $user_info = $stmt->fetch();
         <h2 class="text-[#f865bb] text-3xl font-bold mb-[10px]">Your Profile</h2>
         
         <div class="mb-6">
-            <a href="catalog.php" class="text-[#f865bb] hover:text-[#ffabdc] underline font-bold mr-[15px] transition-colors">Back to Catalog</a> 
+            <a href="dashboard.php" class="text-[#f865bb] hover:text-[#ffabdc] underline font-bold mr-[15px] transition-colors">Back to Catalog</a> 
             <a href="logout.php" class="text-[#f865bb] hover:text-[#ffabdc] underline font-bold transition-colors">Logout</a>
         </div>
 

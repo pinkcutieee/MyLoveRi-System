@@ -9,7 +9,7 @@ if(!isset($_SESSION['UserData']['Username'])){
 
 // Restrict access
 if($_SESSION['UserData']['Username'] !== 'admin'){
-    header("Location: catalog.php");
+    header("Location: dashboard.php");
     exit;
 }
 
@@ -66,7 +66,7 @@ $all_users = $stmt->fetchAll();
 
     </div>
 
-    <a href="catalog.php" class="mt-8 text-gray-500 font-bold text-sm underline hover:text-[#f865bb]">
+    <a href="dashboard.php" class="mt-8 text-gray-500 font-bold text-sm underline hover:text-[#f865bb]">
         Back to Catalog
     </a>
 </body>
