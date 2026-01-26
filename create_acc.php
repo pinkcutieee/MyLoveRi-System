@@ -3,18 +3,20 @@ session_start();
 require 'db_connect.php'; // Connect to myloveri database
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    //Get user input from create account and hashes password
     $username = $_POST['username'];
     $email = $_POST['email'];
     $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
 
     try {
         $stmt = $pdo->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+        // Goes to login after creating an account
         if ($stmt->execute([$username, $email, $password])) {
-            // Goes to login after creating an account
             header("Location: login.php?success=1");
             exit;
         }
     } catch (PDOException $e) {
+        // Duplicate entry handling
         if ($e->getCode() == 23000) {
             $error = "<span class='text-red-500 font-bold'>Username or Email already exists!</span>";
         } else {

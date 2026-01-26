@@ -17,26 +17,22 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             $stmt->execute([$input_user]);
             $user_data = $stmt->fetch();
 
-            // Check if user exists
-            if ($user_data) {
-                // Check if admin
-                $is_admin = ($user_data['username'] === 'admin' && empty($user_data['password']) && empty($input_pass));
-                
-                $is_valid_user = false;
-                if (!empty($user_data['password'])) {
-                    $is_valid_user = password_verify($input_pass, $user_data['password']);
-                }
+            // Check if user exists (Updated to combine redundant error blocks)
+            $is_admin = ($user_data && $user_data['username'] === 'admin' && empty($user_data['password']) && empty($input_pass));
+            
+            $is_valid_user = false;
+            if ($user_data && !empty($user_data['password'])) {
+                $is_valid_user = password_verify($input_pass, $user_data['password']);
+            }
 
-                if ($is_admin || $is_valid_user) {
-                    $_SESSION['user_id'] = $user_data['id'];
-                    $_SESSION['UserData']['Username'] = $user_data['username'];
-                    
-                    header("Location: dashboard.php");
-                    exit;
-                } else {
-                    $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";
-                }
+            if ($is_admin || $is_valid_user) {
+                $_SESSION['user_id'] = $user_data['id'];
+                $_SESSION['UserData']['Username'] = $user_data['username'];
+                
+                header("Location: dashboard.php");
+                exit;
             } else {
+                // This single block now handles both "User not found" and "Wrong password"
                 $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";
             }
         } catch (PDOException $e) {

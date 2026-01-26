@@ -1,9 +1,9 @@
 <?php 
 session_start();
-require 'db_connect.php';
+require 'db_connect.php'; // Connect to myloveri database
 
 // Checks login
-if(!isset($_SESSION['UserData']['Username'])){
+if(!isset($_SESSION['user_id'])){
     header("Location: login.php");
     exit;
 }
@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $city = trim($_POST['CityProvince']);
     $zip = trim($_POST['PostalCode']);
 
+    // User information update
     try {
         $sql = "UPDATE users SET 
                 contact_no = ?, 
@@ -38,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $msg = "<p class='text-red-600 text-center font-bold mb-4'>Update failed: " . $e->getMessage() . "</p>";
     }
 }
-
+// Gets user information and displays it in the form
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $stmt->execute([$user_id]);
 $user_info = $stmt->fetch();

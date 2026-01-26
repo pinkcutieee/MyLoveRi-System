@@ -2,30 +2,29 @@
 session_start();
 
 // Checks login
-if(!isset($_SESSION['UserData']['Username'])){
+if(!isset($_SESSION['user_id'])){
     header("Location: login.php");
     exit;
 }
 
-// Database connection
-require 'db_connect.php';
+require 'db_connect.php'; // Connect to myloveri database
 
 try {
     // Get inventory information from the database
-    $stmt = $pdo->query("SELECT product_name AS name, price, stock FROM products");
+    $stmt = $pdo->query("SELECT product_name, price, stock FROM products");
     $inventory = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
 } catch (PDOException $e) {
     die("Connection failed: " . $e->getMessage());
 }
 
-// Catalog data
+// Products catalog data
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Catalog Page</title>
+    <title>Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap");
@@ -50,7 +49,7 @@ try {
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 <?php 
                 foreach($inventory as $item) {
-                    $display_name = ucwords($item['name']);
+                    $display_name = ucwords($item['product_name']);
                     
                     // Product card 
                     echo '<div class="product-card bg-white p-5 rounded-[30px] shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl hover:ring-2 hover:ring-[#f865bb]/10">';
