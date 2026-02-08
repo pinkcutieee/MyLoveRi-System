@@ -13,12 +13,30 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     } else {
         // Check credentials
         try {
+            // SOAP API for admin authentication (no password required)
+            $is_admin = false;
+            if ($input_user === 'admin') {
+                $options = array(
+                    'location' => "http://localhost/myproject/soap_api.php",
+                    'uri'      => "http://localhost/myproject/"
+                );
+                
+                try {
+                    $client = new SoapClient(null, $options);
+                    $authStatus = $client->verifyAdmin($input_user, $input_pass);
+                    if ($authStatus === "AUTHORIZED") {
+                        $is_admin = true;
+                    }
+                } catch (SoapFault $e) {
+                }
+            }
+
+            // Database check for regular users
             $stmt = $pdo->prepare("SELECT * FROM users WHERE username = ?");
             $stmt->execute([$input_user]);
             $user_data = $stmt->fetch();
 
-            // Check if user exists (Updated to combine redundant error blocks)
-            $is_admin = ($user_data && $user_data['username'] === 'admin' && empty($user_data['password']) && empty($input_pass));
+            // Check if user exists and verify password
             
             $is_valid_user = false;
             if ($user_data && !empty($user_data['password'])) {
@@ -26,13 +44,18 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             }
 
             if ($is_admin || $is_valid_user) {
-                $_SESSION['user_id'] = $user_data['id'];
-                $_SESSION['UserData']['Username'] = $user_data['username'];
+                // Set session data
+                if ($is_admin) {
+                    $_SESSION['user_id'] = 0; // Standard ID for admin
+                    $_SESSION['UserData']['Username'] = 'admin';
+                } else {
+                    $_SESSION['user_id'] = $user_data['id'];
+                    $_SESSION['UserData']['Username'] = $user_data['username'];
+                }
                 
                 header("Location: dashboard.php");
                 exit;
             } else {
-                // This single block now handles both "User not found" and "Wrong password"
                 $msg = "<span class='text-red-500 font-bold'>Wrong username or password</span>";
             }
         } catch (PDOException $e) {

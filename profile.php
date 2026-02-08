@@ -57,6 +57,30 @@ $user_info = $stmt->fetch();
             font-family: 'Nunito', sans-serif;
         }
     </style>
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    // Web API provides coordinates while REST API provides the address details
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            const addr = data.address;
+                            
+                            // Auto-fill address section
+                            document.getElementsByName('Street')[0].value = addr.road || '';
+                            document.getElementsByName('Barangay')[0].value = addr.village || addr.suburb || addr.neighbourhood || addr.hamlet || addr.quarter || '';
+                            document.getElementsByName('CityProvince')[0].value = addr.city || addr.town || addr.province || '';
+                            document.getElementsByName('PostalCode')[0].value = addr.postcode || '';
+                        })
+                        .catch(err => console.error("Error fetching address:", err));
+                });
+            }
+        }
+    </script>
 </head>
 <body class="p-10 min-h-screen">
     <div class="max-w-[1200px] mx-auto">
@@ -70,7 +94,12 @@ $user_info = $stmt->fetch();
         <?php if(isset($msg)) echo $msg; ?>
 
         <form action="" method="post" class="bg-white p-8 rounded-[15px] shadow-[0_5px_15px_rgba(182,83,141,0.4)] w-full max-w-[550px] mx-auto">
-            <h4 class="text-center text-[#f865bb] font-bold text-xl mb-6 tracking-widest">DELIVERY DETAILS</h4>
+            <div class="flex justify-between items-center mb-6">
+                <h4 class="text-[#f865bb] font-bold text-xl tracking-widest uppercase">Delivery Details</h4>
+                <button type="button" onclick="getLocation()" class="bg-[#f865bb] text-white px-4 py-2 rounded-full font-bold text-xs hover:bg-[#ff8DD0] transition-all shadow-md active:scale-95">
+                    Auto-fill Address
+                </button>
+            </div>
 
             <div class="flex items-center mb-4">
                 <label class="w-[150px] font-bold text-[#f865bb]">Name:</label>

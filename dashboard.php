@@ -7,18 +7,14 @@ if(!isset($_SESSION['user_id'])){
     exit;
 }
 
-require 'db_connect.php'; // Connect to myloveri database
+// REST API call to get inventory data
+$apiUrl = "http://localhost/myproject/api_inventory.php";
+$jsonData = file_get_contents($apiUrl);
+$inventory = json_decode($jsonData, true);
 
-try {
-    // Get inventory information from the database
-    $stmt = $pdo->query("SELECT product_name, price, stock FROM products");
-    $inventory = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    
-} catch (PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
+if (!$inventory) {
+    $inventory = [];
 }
-
-// Products catalog data
 ?>
 
 <!DOCTYPE html>
