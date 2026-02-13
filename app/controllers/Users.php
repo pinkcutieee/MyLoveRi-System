@@ -11,7 +11,7 @@ class Users extends Controller {
             $_POST = filter_input_array(INPUT_POST, FILTER_SANITIZE_STRING);
             $data = [
                 'username' => trim($_POST['Username']),
-                'password' => trim($_POST['Password']),
+                'password' => isset($_POST['Password']) ? trim($_POST['Password']) : '', 
                 'error' => ''
             ];
 
@@ -20,12 +20,10 @@ class Users extends Controller {
             if($loggedInUser){
                 $this->createUserSession($loggedInUser);
             } else {
-                // If password wrong, show the form again with an error
-                $data['error'] = 'Password incorrect or user not found';
+                $data['error'] = 'Login failed';
                 $this->view('users/login', $data);
             }
         } else {
-            // THIS PART FIXES THE BLANK PAGE:
             $data = ['username' => '', 'password' => '', 'error' => ''];
             $this->view('users/login', $data);
         }
