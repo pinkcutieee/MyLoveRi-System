@@ -30,13 +30,13 @@ class Users extends Controller {
     }
 
     public function createUserSession($user){
-    $_SESSION['user_id'] = $user->id;
-    $_SESSION['UserData'] = [
-        'Username' => $user->username
-    ];
-    
-    header('location: ' . URLROOT . '/Pages/index');
-}
+        $_SESSION['user_id'] = $user->id;
+        $_SESSION['UserData'] = [
+            'Username' => $user->username
+        ];
+        
+        header('location: ' . URLROOT . '/Pages/index');
+    }
 
     public function logout() {
         unset($_SESSION['user_id']);

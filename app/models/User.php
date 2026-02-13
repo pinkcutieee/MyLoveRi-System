@@ -3,7 +3,7 @@
     private $db;
 
     public function __construct(){
-      $this->db = new Database;
+        $this->db = new Database;
     }
 
     public function register($data){
@@ -15,7 +15,6 @@
         try {
             return $this->db->execute();
         } catch (PDOException $e) {
-            // Returns false if a duplicate entry is found instead of crashing
             return false;
         }
     }
